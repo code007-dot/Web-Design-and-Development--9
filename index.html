@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical 9 - Digital Clock Using JavaScript</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #f8fafc;
+        }
+
+        .clock-card {
+            width: 100%;
+            max-width: 460px;
+            background-color: rgba(30, 41, 59, 0.85);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 36px 28px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .clock-label {
+            margin: 0 0 14px;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+
+        .time-display {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 10px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #time {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #38bdf8;
+        }
+
+        #period {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            min-width: 34px;
+            text-align: left;
+        }
+
+        #date {
+            margin: 12px 0 26px;
+            font-size: 1.05rem;
+            color: #cbd5e1;
+        }
+
+        .toggle-btn {
+            padding: 10px 20px;
+            border: 1px solid #38bdf8;
+            border-radius: 8px;
+            background-color: transparent;
+            color: #38bdf8;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .toggle-btn:hover {
+            background-color: #38bdf8;
+            color: #0f172a;
+        }
+
+        @media (max-width: 480px) {
+            #time {
+                font-size: 2.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="clock-card">
+        <p class="clock-label">Digital Clock &bull; Subject Code 28544</p>
+
+        <div class="time-display" aria-live="polite">
+            <span id="time">00:00:00</span>
+            <span id="period">AM</span>
+        </div>
+
+        <p id="date">Loading date...</p>
+
+        <button type="button" id="format-toggle" class="toggle-btn">
+            Switch to 24-Hour Format
+        </button>
+    </main>
+
+    <script>
+        let is24Hour = false;
+
+        const timeEl = document.getElementById('time');
+        const periodEl = document.getElementById('period');
+        const dateEl = document.getElementById('date');
+        const toggleBtn = document.getElementById('format-toggle');
+
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            if (is24Hour) {
+                timeEl.textContent = `${String(hours).padStart(2, '0')}:${minutes}:${seconds}`;
+                periodEl.textContent = '';
+            } else {
+                const period = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12 || 12;
+                timeEl.textContent = `${String(hours).padStart(2, '0')}:${minutes}:${seconds}`;
+                periodEl.textContent = period;
+            }
+
+            const dateOptions = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            };
+            dateEl.textContent = now.toLocaleDateString('en-US', dateOptions);
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            is24Hour = !is24Hour;
+            toggleBtn.textContent = is24Hour
+                ? 'Switch to 12-Hour Format'
+                : 'Switch to 24-Hour Format';
+            updateClock();
+        });
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+
+</body>
+</html>
